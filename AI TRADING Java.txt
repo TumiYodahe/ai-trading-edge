@@ -1,0 +1,175 @@
+// FILE: js/chart.js
+
+document.addEventListener('DOMContentLoaded', () => {
+    const chartContainer = document.getElementById('tvchart');
+    if (!chartContainer) return;
+
+    // Initialize Lightweight Chart
+    const chart = LightweightCharts.createChart(chartContainer, {
+        layout: {
+            background: { type: 'solid', color: '#1e293b' },
+            textColor: '#94a3b8',
+        },
+        grid: {
+            vertLines: { color: '#334155' },
+            horzLines: { color: '#334155' },
+        },
+        crosshair: {
+            mode: LightweightCharts.CrosshairMode.Normal,
+        },
+        rightPriceScale: {
+            borderColor: '#334155',
+        },
+        timeScale: {
+            borderColor: '#334155',
+            timeVisible: true,
+            secondsVisible: false,
+        },
+    });
+
+    const candleSeries = chart.addCandlestickSeries({
+        upColor: '#10b981',
+        downColor: '#ef4444',
+        borderDownColor: '#ef4444',
+        borderUpColor: '#10b981',
+        wickDownColor: '#ef4444',
+        wickUpColor: '#10b981',
+    });
+
+    // Generate Initial Dummy Data
+    const initialData = [];
+    let currentTime = new Date().getTime() / 1000 - (100 * 60 * 15); // 100 candles ago (15m timeframe)
+    let lastClose = 1.09000;
+
+    for (let i = 0; i < 100; i++) {
+        const open = lastClose;
+        const high = open + Math.random() * 0.0020;
+        const low = open - Math.random() * 0.0020;
+        const close = low + Math.random() * (high - low);
+        
+        initialData.push({ time: currentTime, open, high, low, close });
+        lastClose = close;
+        currentTime += 60 * 15; // +15 mins
+    }
+
+    candleSeries.setData(initialData);
+
+    // Simulate Live Price Updates (every 1 second)
+    setInterval(() => {
+        const lastCandle = initialData[initialData.length - 1];
+        
+        // Random price fluctuation
+        const tick = (Math.random() - 0.5) * 0.0005; 
+        const newClose = lastCandle.close + tick;
+        
+        // Update current candle's High/Low
+        const newHigh = Math.max(lastCandle.high, newClose);
+        const newLow = Math.min(lastCandle.low, newClose);
+
+        const updatedCandle = {
+            time: lastCandle.time, // Same time = updates current candle
+            open: lastCandle.open,
+            high: newHigh,
+            low: newLow,
+            close: newClose
+        };
+
+        candleSeries.update(updatedCandle);
+        
+        // Update the array reference for the next tick
+        initialData[initialData.length - 1] = updatedCandle;
+        
+    }, 1000);
+    
+    // Handle Window Resize
+    window.addEventListener('resize', () => {
+        chart.resize(chartContainer.clientWidth, chartContainer.clientHeight);
+    });
+});// FILE: js/chart.js
+
+document.addEventListener('DOMContentLoaded', () => {
+    const chartContainer = document.getElementById('tvchart');
+    if (!chartContainer) return;
+
+    // Initialize Lightweight Chart
+    const chart = LightweightCharts.createChart(chartContainer, {
+        layout: {
+            background: { type: 'solid', color: '#1e293b' },
+            textColor: '#94a3b8',
+        },
+        grid: {
+            vertLines: { color: '#334155' },
+            horzLines: { color: '#334155' },
+        },
+        crosshair: {
+            mode: LightweightCharts.CrosshairMode.Normal,
+        },
+        rightPriceScale: {
+            borderColor: '#334155',
+        },
+        timeScale: {
+            borderColor: '#334155',
+            timeVisible: true,
+            secondsVisible: false,
+        },
+    });
+
+    const candleSeries = chart.addCandlestickSeries({
+        upColor: '#10b981',
+        downColor: '#ef4444',
+        borderDownColor: '#ef4444',
+        borderUpColor: '#10b981',
+        wickDownColor: '#ef4444',
+        wickUpColor: '#10b981',
+    });
+
+    // Generate Initial Dummy Data
+    const initialData = [];
+    let currentTime = new Date().getTime() / 1000 - (100 * 60 * 15); // 100 candles ago (15m timeframe)
+    let lastClose = 1.09000;
+
+    for (let i = 0; i < 100; i++) {
+        const open = lastClose;
+        const high = open + Math.random() * 0.0020;
+        const low = open - Math.random() * 0.0020;
+        const close = low + Math.random() * (high - low);
+        
+        initialData.push({ time: currentTime, open, high, low, close });
+        lastClose = close;
+        currentTime += 60 * 15; // +15 mins
+    }
+
+    candleSeries.setData(initialData);
+
+    // Simulate Live Price Updates (every 1 second)
+    setInterval(() => {
+        const lastCandle = initialData[initialData.length - 1];
+        
+        // Random price fluctuation
+        const tick = (Math.random() - 0.5) * 0.0005; 
+        const newClose = lastCandle.close + tick;
+        
+        // Update current candle's High/Low
+        const newHigh = Math.max(lastCandle.high, newClose);
+        const newLow = Math.min(lastCandle.low, newClose);
+
+        const updatedCandle = {
+            time: lastCandle.time, // Same time = updates current candle
+            open: lastCandle.open,
+            high: newHigh,
+            low: newLow,
+            close: newClose
+        };
+
+        candleSeries.update(updatedCandle);
+        
+        // Update the array reference for the next tick
+        initialData[initialData.length - 1] = updatedCandle;
+        
+    }, 1000);
+    
+    // Handle Window Resize
+    window.addEventListener('resize', () => {
+        chart.resize(chartContainer.clientWidth, chartContainer.clientHeight);
+    });
+});

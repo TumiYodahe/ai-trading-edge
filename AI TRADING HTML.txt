@@ -1,0 +1,84 @@
+// FILE: index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trading Edge | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            ⚡ <span>AI Trading Edge</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link active">Dashboard</a></li>
+            <li><a href="trade-builder.html" class="nav-link">Trade Builder</a></li>
+            <li><a href="market-analyzer.html" class="nav-link">Market Analyzer</a></li>
+            <li><a href="journal.html" class="nav-link">Trade Journal</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Market Dashboard</h1>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card col-span-3">
+                <h3 class="text-muted">Market Bias</h3>
+                <div class="stat-value text-green">BULLISH</div>
+                <span class="badge bullish">Trend: UP</span>
+            </div>
+            <div class="card col-span-3">
+                <h3 class="text-muted">Volatility</h3>
+                <div class="stat-value text-amber">HIGH</div>
+                <span class="text-muted">Avg True Range: 42 pips</span>
+            </div>
+            <div class="card col-span-3">
+                <h3 class="text-muted">Today's Win Rate</h3>
+                <div class="stat-value text-blue">68.5%</div>
+                <span class="text-muted">Profit Factor: 2.1</span>
+            </div>
+            <div class="card col-span-3">
+                <h3 class="text-muted">Risk Status</h3>
+                <div class="stat-value text-green">SAFE</div>
+                <span class="text-muted">0.5% Account Drawdown</span>
+            </div>
+
+            <div class="card col-span-8">
+                <h3>EUR/USD Live AI Chart</h3>
+                <div id="tvchart" style="margin-top: 15px;"></div>
+            </div>
+
+            <div class="card col-span-4" style="background: linear-gradient(145deg, var(--bg-surface), #1e293b);">
+                <h3>🤖 AI Next-Candle Prediction</h3>
+                <div style="margin-top: 20px;">
+                    <h2 class="text-red" style="font-size: 2.5rem; text-align: center; margin-bottom: 20px;">SELL</h2>
+                    
+                    <div class="form-group">
+                        <label>Suggested Entry</label>
+                        <div class="form-control">1.09450</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Stop Loss (Smart Placement)</label>
+                        <div class="form-control text-red">1.09600 (-15 pips)</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Take Profit (Liquidity Zone)</label>
+                        <div class="form-control text-green">1.09000 (+45 pips)</div>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="margin-top: 10px;">Execute on Broker</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/chart.js"></script>
+</body>
+</html>

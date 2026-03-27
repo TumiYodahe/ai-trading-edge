@@ -1,0 +1,92 @@
+// FILE: trade-builder.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trading Edge | Trade Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">⚡ <span>AI Trading Edge</span></div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Dashboard</a></li>
+            <li><a href="trade-builder.html" class="nav-link active">Trade Builder</a></li>
+            <li><a href="market-analyzer.html" class="nav-link">Market Analyzer</a></li>
+            <li><a href="journal.html" class="nav-link">Trade Journal</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Smart Trade Builder</h1>
+            <p class="text-muted">Calculate risk, position size, and RR dynamically.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card col-span-6">
+                <h3>Trade Parameters</h3>
+                <br>
+                <div class="form-group">
+                    <label>Account Balance ($)</label>
+                    <input type="number" id="balance" class="form-control" value="10000">
+                </div>
+                <div class="form-group">
+                    <label>Risk Percentage (%)</label>
+                    <input type="number" id="risk-pct" class="form-control" value="1" step="0.1">
+                </div>
+                
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Entry Price</label>
+                        <input type="number" id="entry" class="form-control" value="1.09500" step="0.0001">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Stop Loss Price</label>
+                        <input type="number" id="sl" class="form-control" value="1.09300" step="0.0001">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Target R:R Ratio (e.g., 1:2 = 2)</label>
+                    <input type="number" id="rr-ratio" class="form-control" value="2" step="0.1">
+                </div>
+
+                <button id="calculate-btn" class="btn btn-primary">Calculate Position</button>
+            </div>
+
+            <div class="card col-span-6">
+                <h3>Trade Output</h3>
+                <br>
+                <div id="warning-box" class="card" style="background: var(--accent-red-dim); display: none; margin-bottom: 20px;">
+                    <span class="text-red">⚠️ WARNING: You are risking more than 3% of your account!</span>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="col-span-6 form-group">
+                        <label>Risk Amount ($)</label>
+                        <div id="out-risk-usd" class="form-control stat-value text-red" style="font-size: 1.5rem;">$100.00</div>
+                    </div>
+                    <div class="col-span-6 form-group">
+                        <label>Lot Size (Standard)</label>
+                        <div id="out-lot-size" class="form-control stat-value text-blue" style="font-size: 1.5rem;">0.50</div>
+                    </div>
+                    <div class="col-span-6 form-group">
+                        <label>Take Profit Level</label>
+                        <div id="out-tp" class="form-control stat-value text-green" style="font-size: 1.5rem;">1.09900</div>
+                    </div>
+                    <div class="col-span-6 form-group">
+                        <label>Potential Profit ($)</label>
+                        <div id="out-profit-usd" class="form-control stat-value text-green" style="font-size: 1.5rem;">$200.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/trade-builder.js"></script>
+</body>
+</html>
